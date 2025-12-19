@@ -1,0 +1,13 @@
+.item { display:flex; gap: 12px; padding: 12px; border: 1px solid #ddd; border-radius: 12px; align-items: flex-start; }
+.item.completed { opacity: .7; }
+.item.completed .title { text-decoration: line-through; }
+.item.overdue { border-color: #ffb4b4; }
+.check { padding-top: 4px; }
+.content { flex:1; }
+.title-row { display:flex; align-items:center; gap: 10px; }
+.badge { font-size: 12px; padding: 2px 8px; border: 1px solid #ddd; border-radius: 999px; }
+.desc { margin: 6px 0; opacity: .85; }
+.meta { display:flex; gap: 12px; font-size: 12px; opacity: .8; }
+.buttons { display:flex; gap: 8px; }
+button { padding: 8px 10px; border-radius: 10px; border: 1px solid #ddd; cursor:pointer; }
+button.danger { border-color: #ffb4b4; }

@@ -1,0 +1,40 @@
+<div class="backdrop" (click)="cancel.emit()"></div>
+
+<div class="modal">
+  <h2>{{ task ? 'Modifier' : 'Ajouter' }} une tâche</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>Titre</label>
+    <input formControlName="title" placeholder="Ex: Finir le test NgRx" />
+
+    <label>Description</label>
+    <textarea formControlName="description" rows="3" placeholder="Détails..."></textarea>
+
+    <div class="row">
+      <div>
+        <label>Priorité (1–5)</label>
+        <select formControlName="priority">
+          <option [ngValue]="1">1</option>
+          <option [ngValue]="2">2</option>
+          <option [ngValue]="3">3</option>
+          <option [ngValue]="4">4</option>
+          <option [ngValue]="5">5</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Date d’échéance</label>
+        <input type="date" formControlName="dueDate" />
+      </div>
+    </div>
+
+    <div class="error" *ngIf="form.touched && form.invalid">
+      Vérifie les champs (titre/description/date obligatoires).
+    </div>
+
+    <div class="buttons">
+      <button type="button" class="secondary" (click)="cancel.emit()">Annuler</button>
+      <button type="submit" [disabled]="form.invalid">{{ task ? 'Sauvegarder' : 'Créer' }}</button>
+    </div>
+  </form>
+</div>

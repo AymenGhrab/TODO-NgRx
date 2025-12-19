@@ -1,0 +1,13 @@
+.backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.3); }
+.modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(560px, 92vw);
+  background: #fff; border-radius: 14px; border: 1px solid #ddd; padding: 16px;
+}
+label { display:block; margin: 10px 0 6px; }
+input, textarea, select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #ccc; }
+.row { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.buttons { display:flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+button { padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd; cursor:pointer; }
+button.secondary { background: #fff; }
+.error { margin-top: 10px; color: #b00020; font-size: 13px; }

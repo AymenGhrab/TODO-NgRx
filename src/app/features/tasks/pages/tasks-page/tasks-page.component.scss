@@ -1,0 +1,7 @@
+.wrap { max-width: 900px; margin: 0 auto; padding: 20px; }
+.topbar { display:flex; justify-content: space-between; align-items: center; gap: 16px; }
+.actions { display:flex; gap: 10px; }
+button { padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd; cursor:pointer; }
+button.secondary { background: #fff; }
+.list { margin-top: 18px; display: grid; gap: 10px; }
+.empty { opacity: .7; }

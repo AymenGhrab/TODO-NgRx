@@ -1,0 +1,33 @@
+<div class="wrap">
+  <header class="topbar">
+    <div class="left">
+      <h1>To-Do</h1>
+      <small *ngIf="(email$ | async) as email">Connecté: {{ email }}</small>
+    </div>
+
+    <div class="actions">
+      <button (click)="openCreate()">+ Ajouter</button>
+      <button class="secondary" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <section class="list" *ngIf="(tasks$ | async) as tasks">
+    <p class="empty" *ngIf="tasks.length === 0">Aucune tâche. Ajoute ta première tâche 👇</p>
+
+    <app-task-item
+      *ngFor="let t of tasks"
+      [task]="t"
+      (edit)="openEdit($event)"
+      (delete)="onDelete($event)"
+      (toggleComplete)="onToggleComplete($event)"
+    />
+  </section>
+
+  <app-task-form
+    *ngIf="showForm()"
+    [task]="editing()"
+    (cancel)="closeForm()"
+    (create)="onCreate($event)"
+    (update)="onUpdate($event)"
+  />
+</div>

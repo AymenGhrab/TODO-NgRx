@@ -1,0 +1,24 @@
+<div class="item" [class.completed]="task.completed" [class.overdue]="overdue">
+  <div class="check">
+    <input type="checkbox" [checked]="task.completed" (change)="toggleComplete.emit(task.id)" />
+  </div>
+
+  <div class="content">
+    <div class="title-row">
+      <strong class="title">{{ task.title }}</strong>
+      <span class="badge">P{{ task.priority }}</span>
+    </div>
+
+    <p class="desc">{{ task.description }}</p>
+
+    <div class="meta">
+      <span>Échéance: {{ task.dueDate | date:'yyyy-MM-dd' }}</span>
+      <span *ngIf="overdue">⚠️ En retard</span>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button (click)="edit.emit(task)">Edit</button>
+    <button class="danger" (click)="delete.emit(task.id)">Delete</button>
+  </div>
+</div>
